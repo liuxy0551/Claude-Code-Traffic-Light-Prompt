@@ -1,0 +1,23 @@
+electron/main.cjs
+  s_5052001b5b109e::t_1e392425f848ab 496,506-510,522,527-528,533
+public/agy-tooltip.html
+  s_5052001b5b109e::t_4e3a7c969e9e16 307,310
+src/app/App.tsx
+  s_5052001b5b109e::t_753efddde3cfa0 493,497-498,513-540
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "75fdca519df6c5446cf19ee40d70d4c0ab380a7e",
+  "prompts": {},
+  "sessions": {
+    "s_5052001b5b109e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a364a1b6-48cd-432a-9f73-7840e4644a27",
+        "model": "unknown"
+      },
+      "human_author": "liuyi <liuyi@dtstack.com>"
+    }
+  }
+}
