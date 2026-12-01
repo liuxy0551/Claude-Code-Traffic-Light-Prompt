@@ -487,14 +487,13 @@ function readAgyUsage() {
     if (!activeModel) activeModel = 'Gemini 3.8 Flash (Medium)'
 
     const is3P = /claude|gpt|o1|o3|deepseek|3p/i.test(activeModel)
-    const activeGroup = is3P ? '3p' : 'gemini'
 
     if (!raw || !raw.quota) {
       return {
         isValid: false,
         error: '未检测到 Antigravity 配额数据，请确保已启动并运行 agy',
         activeModel,
-        activeGroup,
+        activeGroup: is3P ? '3p' : 'gemini',
       }
     }
 
@@ -503,6 +502,11 @@ function readAgyUsage() {
     const geminiFiveHour = parseAgyBucket(quota['gemini-5h'])
     const threePWeekly = parseAgyBucket(quota['3p-weekly'])
     const threePFiveHour = parseAgyBucket(quota['3p-5h'])
+
+    const hasGemini = Boolean(geminiWeekly || geminiFiveHour)
+    const hasThreeP = Boolean(threePWeekly || threePFiveHour)
+    // 部分账号无 Claude/GPT 配额时，优先匹配有配额的模型组
+    const activeGroup = hasThreeP && (is3P || !hasGemini) ? '3p' : 'gemini'
 
     const activeFiveHour = activeGroup === '3p' ? threePFiveHour : geminiFiveHour
     const activeWeekly = activeGroup === '3p' ? threePWeekly : geminiWeekly
@@ -515,18 +519,18 @@ function readAgyUsage() {
       activeGroup,
       activeFiveHour,
       activeWeekly,
-      gemini: {
+      gemini: hasGemini ? {
         displayName: 'Gemini Models',
         description: 'Gemini Flash, Gemini Pro',
         weekly: geminiWeekly,
         fiveHour: geminiFiveHour,
-      },
-      threeP: {
+      } : null,
+      threeP: hasThreeP ? {
         displayName: 'Claude and GPT models',
         description: 'Claude Opus, Claude Sonnet, GPT-OSS',
         weekly: threePWeekly,
         fiveHour: threePFiveHour,
-      },
+      } : null,
       updatedAt: mtime || Date.now(),
     }
   } catch (e) {

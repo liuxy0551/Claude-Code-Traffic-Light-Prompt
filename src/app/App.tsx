@@ -490,9 +490,12 @@ export default function App() {
 
     if (mode === "agy") {
       const fiveHour = agyUsage?.activeFiveHour;
+      const showFiveHour = !agyUsage?.isValid || Boolean(fiveHour);
       const fivePct = agyUsage?.isValid && fiveHour ? fiveHour.roundedPercent : 0;
 
       const weekly = agyUsage?.activeWeekly;
+      // 仅当存在周额度，或无 5h 额度需保留点击入口时才显示右侧胶囊
+      const showWeekly = !agyUsage?.isValid || Boolean(weekly) || !fiveHour;
       const weeklyPct = agyUsage?.isValid && weekly ? weekly.roundedPercent : 0;
 
       const getAgyColor = (pct: number) => {
@@ -507,30 +510,34 @@ export default function App() {
 
       return (
         <div key={`${slot}-agy-group`}>
-          <button
-            key={`${slot}-agy-5h`}
-            className="no-drag"
-            onClick={() => window.electronAPI?.openAgyTooltip(agyUsage || { isValid: false, error: "未获取到数据" })}
-            style={{
-              ...posStyle("left"),
-              background: getAgyBg(fivePct),
-              color: getAgyColor(fivePct),
-            }}
-          >
-            {agyUsage?.isValid && fiveHour ? `${fivePct}%` : "0%"}
-          </button>
-          <button
-            key={`${slot}-agy-weekly`}
-            className="no-drag"
-            onClick={() => window.electronAPI?.openAgyTooltip(agyUsage || { isValid: false, error: "未获取到数据" })}
-            style={{
-              ...posStyle("right"),
-              background: getAgyBg(weeklyPct),
-              color: getAgyColor(weeklyPct),
-            }}
-          >
-            {agyUsage?.isValid && weekly ? `${weeklyPct}%` : "0%"}
-          </button>
+          {showFiveHour && (
+            <button
+              key={`${slot}-agy-5h`}
+              className="no-drag"
+              onClick={() => window.electronAPI?.openAgyTooltip(agyUsage || { isValid: false, error: "未获取到数据" })}
+              style={{
+                ...posStyle("left"),
+                background: getAgyBg(fivePct),
+                color: getAgyColor(fivePct),
+              }}
+            >
+              {agyUsage?.isValid && fiveHour ? `${fivePct}%` : "0%"}
+            </button>
+          )}
+          {showWeekly && (
+            <button
+              key={`${slot}-agy-weekly`}
+              className="no-drag"
+              onClick={() => window.electronAPI?.openAgyTooltip(agyUsage || { isValid: false, error: "未获取到数据" })}
+              style={{
+                ...posStyle("right"),
+                background: getAgyBg(weeklyPct),
+                color: getAgyColor(weeklyPct),
+              }}
+            >
+              {agyUsage?.isValid && weekly ? `${weeklyPct}%` : "0%"}
+            </button>
+          )}
         </div>
       );
     }

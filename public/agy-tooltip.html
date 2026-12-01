@@ -304,9 +304,10 @@
     }
 
     function renderGroup(title, desc, groupData, isActive) {
-      if (!groupData) return '';
+      if (!groupData || (!groupData.fiveHour && !groupData.weekly)) return '';
       var fiveHourHtml = renderBucket('5小时剩余配额', groupData.fiveHour);
       var weeklyHtml = renderBucket('周剩余配额', groupData.weekly);
+      if (!fiveHourHtml && !weeklyHtml) return '';
 
       return '<div class="group-card' + (isActive ? ' active' : '') + '">' +
         '<div class="group-header">' +
