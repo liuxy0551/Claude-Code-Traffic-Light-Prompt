@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [1.6.7](https://github.com/liuxy0551/Claude-Code-Traffic-Light-Prompt/compare/v1.6.6...v1.6.7) (2026-12-01)
+
+
+### Bug Fixes
+
+* 无配额模型组时隐藏对应角标与浮窗分组 ([75fdca5](https://github.com/liuxy0551/Claude-Code-Traffic-Light-Prompt/commit/75fdca519df6c5446cf19ee40d70d4c0ab380a7e))
+
 ### [1.6.6](https://github.com/liuxy0551/Claude-Code-Traffic-Light-Prompt/compare/v1.6.5...v1.6.6) (2026-11-09)
 
 
