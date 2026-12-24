@@ -252,8 +252,7 @@
     }
 
     function renderWindow(name, windowData) {
-      var used = windowData.usedPercent != null ? windowData.usedPercent : 0;
-      var remainingPct = Math.max(0, Math.min(100, 100 - used));
+      var remainingPct = windowData.remainingPercent;
       var barColor = remainingPct > 50 ? '#30D158' : remainingPct >= 20 ? '#FF9F0A' : '#FF3B30';
       var resetStr = formatResetTime(windowData.resetAfterSeconds);
       var isWeekly = name === '周';

@@ -326,6 +326,24 @@ function refreshChatGPTToken() {
   })
 }
 
+function buildChatGPTWindowData(window, canUseSingleWindow) {
+  if (!window) return null
+
+  const usedPercent = window.used_percent
+  // 只有一个周窗口且仍可用时，将已用 100% 展示为剩余 1%
+  const showMinimumRemaining = canUseSingleWindow
+    && window.limit_window_seconds === 7 * 24 * 60 * 60
+    && usedPercent === 100
+
+  return {
+    usedPercent,
+    remainingPercent: showMinimumRemaining ? 1 : Math.max(0, Math.min(100, 100 - (usedPercent ?? 0))),
+    windowSeconds: window.limit_window_seconds,
+    resetAfterSeconds: window.reset_after_seconds,
+    resetAt: window.reset_at,
+  }
+}
+
 function fetchChatGPTUsage(retryCount = 0) {
   return new Promise((resolve) => {
     try {
@@ -364,23 +382,16 @@ function fetchChatGPTUsage(retryCount = 0) {
           }
 
           try {
-            const json = JSON.parse(responseData)
-            const primary = json?.rate_limit?.primary_window
-            const secondary = json?.rate_limit?.secondary_window
+            const rateLimit = JSON.parse(responseData)?.rate_limit
+            const primary = rateLimit?.primary_window
+            const secondary = rateLimit?.secondary_window
+            const canUseSingleWindow = !(primary && secondary)
+              && rateLimit?.allowed === true
+              && rateLimit?.limit_reached === false
             resolve({
               isValid: true,
-              primary: primary ? {
-                usedPercent: primary.used_percent,
-                windowSeconds: primary.limit_window_seconds,
-                resetAfterSeconds: primary.reset_after_seconds,
-                resetAt: primary.reset_at,
-              } : null,
-              secondary: secondary ? {
-                usedPercent: secondary.used_percent,
-                windowSeconds: secondary.limit_window_seconds,
-                resetAfterSeconds: secondary.reset_after_seconds,
-                resetAt: secondary.reset_at,
-              } : null,
+              primary: buildChatGPTWindowData(primary, canUseSingleWindow),
+              secondary: buildChatGPTWindowData(secondary, canUseSingleWindow),
             })
           } catch (e) {
             resolve({ isValid: false, error: '解析失败: ' + e.message })

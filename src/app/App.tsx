@@ -33,6 +33,7 @@ interface BalanceData {
 
 interface ChatGPTWindowData {
   usedPercent: number;
+  remainingPercent: number;
   windowSeconds: number;
   resetAfterSeconds: number;
   resetAt: number;
@@ -437,13 +438,11 @@ export default function App() {
     if (mode === "chatgpt") {
       const p = chatgptUsage?.primary;
       const isPrimaryWeekly = p && p.windowSeconds >= 86400;
-      // 统一计算为余量百分比（100 - usedPercent）
-      const primaryRemaining = chatgptUsage?.isValid && p ? Math.max(0, Math.min(100, 100 - p.usedPercent)) : 0;
+      const primaryRemaining = chatgptUsage?.isValid && p ? p.remainingPercent : 0;
 
       const weekly = chatgptUsage?.secondary
         || (chatgptUsage?.primary && chatgptUsage.primary.windowSeconds >= 86400 ? chatgptUsage.primary : null);
-      // 统一计算为余量百分比（100 - usedPercent）
-      const weeklyRemaining = chatgptUsage?.isValid && weekly ? Math.max(0, Math.min(100, 100 - weekly.usedPercent)) : 0;
+      const weeklyRemaining = chatgptUsage?.isValid && weekly ? weekly.remainingPercent : 0;
 
       // 余量配色统一：充足(>50%)绿，适中(>=20%)橙，紧张(<20%)红
       const getCodexColor = (pct: number) => {
