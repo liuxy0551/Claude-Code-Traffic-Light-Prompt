@@ -1,0 +1,28 @@
+package.json
+  s_cfeb71b40a2afc::t_f529dfb2095e44 4
+CHANGELOG.md
+  s_cfeb71b40a2afc::t_f529dfb2095e44 5-11
+package-lock.json
+  s_cfeb71b40a2afc::t_b9670332de30f8 3,9
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "0c31eccf96117ceeeadc230d151204cc6c28f188",
+  "prompts": {},
+  "humans": {
+    "h_0c940a947252a6": {
+      "author": "liuyi <liuyi@dtstack.com>"
+    }
+  },
+  "sessions": {
+    "s_cfeb71b40a2afc": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2a5fa-63f7-7403-a3cd-4800f11b8b64",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "liuyi <liuyi@dtstack.com>"
+    }
+  }
+}
