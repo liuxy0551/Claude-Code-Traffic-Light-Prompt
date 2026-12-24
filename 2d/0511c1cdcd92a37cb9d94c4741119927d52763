@@ -1,0 +1,28 @@
+electron/main.cjs
+  s_cfeb71b40a2afc::t_65682a74ee2af1 329-346,385-390,393-394
+public/chatgpt-tooltip.html
+  s_cfeb71b40a2afc::t_65682a74ee2af1 255
+src/app/App.tsx
+  s_cfeb71b40a2afc::t_65682a74ee2af1 36,441,445
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "2d0511c1cdcd92a37cb9d94c4741119927d52763",
+  "prompts": {},
+  "humans": {
+    "h_0c940a947252a6": {
+      "author": "liuyi <liuyi@dtstack.com>"
+    }
+  },
+  "sessions": {
+    "s_cfeb71b40a2afc": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2a5fa-63f7-7403-a3cd-4800f11b8b64",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "liuyi <liuyi@dtstack.com>"
+    }
+  }
+}
