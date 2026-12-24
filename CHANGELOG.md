@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [1.6.8](https://github.com/liuxy0551/Claude-Code-Traffic-Light-Prompt/compare/v1.6.7...v1.6.8) (2026-12-24)
+
+
+### Bug Fixes
+
+* 修复 Codex 单周窗口仍可用时显示剩余 0% 的问题 ([2d0511c](https://github.com/liuxy0551/Claude-Code-Traffic-Light-Prompt/commit/2d0511c1cdcd92a37cb9d94c4741119927d52763))
+
 ### [1.6.7](https://github.com/liuxy0551/Claude-Code-Traffic-Light-Prompt/compare/v1.6.6...v1.6.7) (2026-12-01)
 
 
